@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทดสอบว่ารู้จัก "ไน้" ดีแค่ไหน!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Prompt', sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+      display: flex;
+      flex-direction: column;
+      color: #333;
+    }
+
+    /* --- Navigation Bar --- */
+    .navbar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ff6b35;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover {
+      background: #fff2eb;
+      color: #ff6b35;
+    }
+    .nav-btn.primary {
+      background: #ff6b35;
+      color: #fff;
+    }
+    .nav-btn.primary:hover {
+      background: #e85a27;
+    }
+
+    /* --- Main Container --- */
+    .main-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px;
+      padding: 30px 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      font-size: 1.6rem;
+      color: #ff6b35;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #eee;
+      border-radius: 14px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      outline: none;
+      transition: 0.2s;
+      text-align: center;
+    }
+    input[type="text"]:focus {
+      border-color: #ff6b35;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #ff6b35;
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #e85a27;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #444;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover {
+      background: #e2e2e2;
+    }
+    .progress {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      color: #222;
+      line-height: 1.4;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-btn {
+      padding: 14px 18px;
+      border: 2px solid #f0f0f0;
+      border-radius: 14px;
+      background: #fafafa;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #333;
+      font-weight: 400;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #ff9a56;
+      background: #fff5ee;
+    }
+    .option-btn.correct {
+      background: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+      color: #721c24;
+    }
+    .result-score {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ff6b35;
+      margin: 10px 0;
+    }
+    .result-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 16px;
+      margin: 15px 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .result-msg {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #444;
+    }
+    .rules-list {
+      text-align: left;
+      background: #fff8f4;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #555;
+    }
+    .rules-list li {
+      margin-bottom: 8px;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 10px 14px;
+      }
+      .nav-brand {
+        font-size: 1rem;
+      }
+      .nav-btn {
+        padding: 5px 10px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar ด้านบน -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="goHome()">🐕 NAI QUIZ</div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="goHome()">หน้าแรก</button>
+      <button class="nav-btn" onclick="showRules()">กติกา</button>
+      <button class="nav-btn primary" onclick="restartQuiz()">เริ่มใหม่</button>
+    </div>
+  </nav>
+
+  <!-- พื้นที่เนื้อหาตรงกลาง -->
+  <div class="main-container">
+
+    <!-- หน้าแรก: กรอกชื่อ -->
+    <div class="card" id="start-screen">
+      <h1>🐕 ทดสอบความสนิทกับ "ไน้"</h1>
+      <p class="subtitle">มาดูกันว่าแกรู้จักฉันดีแค่ไหน (มีทั้งหมด 12 ข้อ)</p>
+      <input type="text" id="player-name" placeholder="ใส่ชื่อเล่นของแกตรงนี้..." />
+      <button class="btn" onclick="startQuiz()">เริ่มทำแบบทดสอบเลย!</button>
+    </div>
+
+    <!-- หน้ากติกา -->
+    <div class="card hidden" id="rules-screen">
+      <h1>📜 กติกาการเล่น</h1>
+      <ul class="rules-list">
+        <li>มีคำถามทั้งหมด <b>12 ข้อ</b> เกี่ยวกับตัวตนและเรื่องราวของไน้</li>
+        <li>เลือกคำตอบที่ถูกต้องที่สุดเพียง 1 ข้อต่อหน้า</li>
+        <li>ได้คะแนน <b>ต่ำกว่า 6 คะแนน</b> รับมีมระดับเพื่อนห่างเหิน</li>
+        <li>ได้คะแนน <b>6 คะแนนขึ้นไป</b> รับมีมระดับแฟนพันธุ์แท้!</li>
+      </ul>
+      <button class="btn" onclick="goHome()">เข้าใจแล้ว กลับไปเล่นเลย!</button>
+    </div>
+
+    <!-- หน้าคำถาม -->
+    <div class="card hidden" id="quiz-screen">
+      <div class="progress" id="progress-text">ข้อที่ 1 / 12</div>
+      <div class="question-text" id="question-text">คำถาม...</div>
+      <div class="options" id="options-container"></div>
+    </div>
+
+    <!-- หน้าผลลัพธ์ -->
+    <div class="card hidden" id="result-screen">
+      <h1 id="result-title">สรุปคะแนนของ...</h1>
+      <div class="result-score" id="score-display">0 / 12</div>
+      <img id="result-image" class="result-img" src="" alt="รูปผลลัพธ์" />
+      <div class="result-msg" id="result-msg">ข้อความแซว</div>
+      <button class="btn" onclick="copyResult()">📋 คัดลอกผลคะแนนไปอวดเพื่อน</button>
+      <button class="btn btn-secondary" onclick="restartQuiz()">🔄 เล่นใหม่อีกรอบ</button>
+    </div>
+
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. ไน้ชื่อจริงว่าอะไร?",
+        options: ["ก. ชนัญชิดา", "ข. ชนัญธิดา", "ค. ชนัญชิตา"],
+        answer: 0
+      },
+      {
+        q: "2. ไน้เกิดวันไหน?",
+        options: ["ก. พุธกลางคืน", "ข. อังคาร", "ค. ศุกร์"],
+        answer: 2
+      },
+      {
+        q: "3. ถ้าให้เลือกเลี้ยงระหว่างยูคิ 5 คน กับยูคิ 5 ขวบ ไน้จะเลือกอะไร?",
+        options: ["ก. ยูคิ 5 คน", "ข. ยูคิ 5 ขวบ", "ค. พิชชี่"],
+        answer: 2
+      },
+      {
+        q: "4. ไน้ชอบดื่มนมแบรนด์อะไร?",
+        options: ["ก. ดัชมิลล์", "ข. นมตราหมี", "ค. ไม่ดื่มนม"],
+        answer: 1
+      },
+      {
+        q: "5. ไน้เป็นชิบะสีอะไร?",
+        options: ["ก. สีส้ม", "ข. สีดำ", "ค. สีงา"],
+        answer: 2
+      },
+      {
+        q: "6. ไน้เกิดเดือนอะไร?",
+        options: ["ก. ธันวา", "ข. มกรา", "ค. กุมภา"],
+        answer: 0
+      },
+      {
+        q: "7. ไน้ชอบกินเนื้อสัตว์อะไร?",
+        options: ["ก. ไก่", "ข. หมู", "ค. ปลาวาฬ"],
+        answer: 1
+      },
+      {
+        q: "8. ไน้กินขนมวันละกี่รอบ?",
+        options: ["ก. 3", "ข. 6", "ค. 4"],
+        answer: 1
+      },
+      {
+        q: "9. ไน้สายตาสั้นเท่าไหร่?",
+        options: ["ก. 100", "ข. 1,200", "ค. 650"],
+        answer: 2
+      },
+      {
+        q: "10. ไน้เรียกแม่ว่าอะไร?",
+        options: ["ก. แม่", "ข. หม่อมแม่", "ค. อภิรดี"],
+        answer: 2
+      },
+      {
+        q: "11. ไน้เรียกพ่อว่าอะไร?",
+        options: ["ก. ป๊า", "ข. ท่านพ่อ", "ค. ไพรวัลย์"],
+        answer: 2
+      },
+      {
+        q: "12. ไน้ชอบดูอะไร?",
+        options: ["ก. สุภาพบุรุษสุดซอย", "ข. เป็นต่อ", "ค. ผู้กองเจ้าเสน่ห์"],
+        answer: 1
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let playerName = "เพื่อนรัก";
+    let isAnswering = false;
+
+    function hideAllScreens() {
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("rules-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+    }
+
+    function goHome() {
+      hideAllScreens();
+      document.getElementById("start-screen").classList.remove("hidden");
+    }
+
+    function showRules() {
+      hideAllScreens();
+      document.getElementById("rules-screen").classList.remove("hidden");
+    }
+
+    function startQuiz() {
+      const inputName = document.getElementById("player-name").value.trim();
+      if (inputName) playerName = inputName;
+      
+      currentIdx = 0;
+      score = 0;
+      hideAllScreens();
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      isAnswering = false;
+      const currentQ = questions[currentIdx];
+      document.getElementById("progress-text").innerText = `ข้อที่ ${currentIdx + 1} / ${questions.length}`;
+      document.getElementById("question-text").innerText = currentQ.q;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      currentQ.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(index, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex, clickedBtn) {
+      if (isAnswering) return;
+      isAnswering = true;
+
+      const currentQ = questions[currentIdx];
+      const allBtns = document.querySelectorAll(".option-btn");
+
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIndex === currentQ.answer) {
+        score++;
+        clickedBtn.classList.add("correct");
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[currentQ.answer].classList.add("correct");
+      }
+
+      setTimeout(() => {
+        currentIdx++;
+        if (currentIdx < questions.length) {
+          showQuestion();
+        } else {
+          showResult();
+        }
+      }, 900);
+    }
+
+    function showResult() {
+      hideAllScreens();
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("result-title").innerText = `ผลคะแนนของ "${playerName}"`;
+      document.getElementById("score-display").innerText = `${score} / ${questions.length}`;
+
+      const imgEl = document.getElementById("result-image");
+      const msgEl = document.getElementById("result-msg");
+
+      if (score < 6) {
+        imgEl.src = "images/low.JPG";
+        msgEl.innerText = "ตัวเพื่อจะแคร์แม่... นี่เพื่อนกันจริงป่ะเนี่ย!";
+      } else {
+        imgEl.src = "images/high.JPG";
+        msgEl.innerText = "มันจบแล้ว! สุดยอดแฟนพันธุ์แท้ตัวจริง 🎉";
+      }
+    }
+
+    function copyResult() {
+      const text = `ฉันทำแบบทดสอบความรู้จัก "ไน้" ได้ ${score}/${questions.length} คะแนน! ลองมาเล่นดูสิ 👉 ${window.location.href}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("คัดลอกผลคะแนนแล้ว! เอาไปวางในแชทกลุ่มได้เลย");
+      });
+    }
+
+    function restartQuiz() {
+      currentIdx = 0;
+      score = 0;
+      goHome();
+    }
+  </script>
+
+</body>
+</html>
